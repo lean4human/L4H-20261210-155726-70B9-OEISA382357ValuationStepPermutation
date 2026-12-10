@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155726-70B9-OEISA382357ValuationStepPermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(1)=1$. For each $n\\ge 1$, let $a(n+1)$ be the least positive integer $m$ outside $\\{a(1),\\ldots,a(n)\\}$ for which $\\lvert \\nu_2(m)-\\nu_2(a(n))\\rvert=1$. This gives the lexicographically earliest sequence of distinct positive integers whose consecutive terms have 2-adic valuations differing by exactly one. Prove that every positive integer occurs exactly once in this sequence.",
+          "title": "The OEIS A382357 greedy sequence is a permutation of the positive integers",
+          "value": "The conjecture asks whether a greedy rule using only the preceding valuation and the set of earlier values exhausts the positive integers."
+        },
+        "zh": {
+          "statement": "令 $a(1)=1$。对每个 $n\\ge 1$，取 $a(n+1)$ 为 $\\{a(1),\\ldots,a(n)\\}$ 之外满足 $\\lvert \\nu_2(m)-\\nu_2(a(n))\\rvert=1$ 的最小正整数 $m$。这给出了相邻项的 2 进赋值恰好相差 1 的互异正整数数列中字典序最小的一个。证明每个正整数在此数列中恰好出现一次。",
+          "title": "OEIS A382357 的 2 进赋值贪心数列是正整数的一个排列",
+          "value": "这个猜想问的是，仅依据上一项的赋值和此前已经出现的数作出的贪心选择，能否遍历所有正整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rémy Sigrist"
+        ],
+        "locator": "A382357, COMMENTS, “Conjecture: this sequence is a permutation of the positive integers.” The entry title and OFFSET specify the sequence and its indexing.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits Rémy Sigrist and records the conjecture. Trureturing's cited Lean theorem proves it for the entire sequence, with the indices shifted by one.",
+        "revision": "19028b22a3aa9f4f07e3661661b52218f2a01243",
+        "sha256": "c6c44c79cdb63de5d2d94749c287c2400a54ae5a9a06193bfe657bbb83e5e674"
+      },
+      "state": "preparing",
+      "target_digest": "1f6c7704f3a4d034a0fa76d3c901a913512dc5c1995bc9df8d6768141d16cbe6"
+    }
+  }
 }
