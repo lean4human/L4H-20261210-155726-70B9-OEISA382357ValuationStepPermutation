@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the actual head is 1; each successor prepends a new head.",
+      "clause": "initial-index",
+      "conclusion": "The base case and successor recursion specify the same infinite sequence indexing.",
+      "definitions": "The reverse history starts with [1] at index zero and the term is its head.",
+      "dependencies": "List cons and headD implement the index shift directly in the recursive definition.",
+      "hypotheses": "The first term is fixed at 1, and the recurrence is applied to natural indices.",
+      "nonvacuity": "The base term is positive and the existence lemma supports every recursive step.",
+      "quantifiers": "Every OEIS index n at least one is represented by Lean index n minus one.",
+      "scope_and_credit": "OEIS OFFSET line 184 and EXAMPLE line 276 establish the index and first term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the valuation is zero. Level zero consists of positive odd integers.",
+      "clause": "valuation",
+      "conclusion": "The valuation identity at lines 20–25 shows that 2 ^ k times an odd factor has valuation k.",
+      "definitions": "padicValNat 2 m measures the highest power of two dividing positive m. The level formula realizes exponent k.",
+      "dependencies": "The imported Mathlib valuation identities use Nat.Prime 2 and nondivisibility of the odd factor.",
+      "hypotheses": "The valuation is interpreted on positive inputs; the level expression is strictly positive for all k and r.",
+      "nonvacuity": "Each natural level k contains the distinct positive numbers 2 ^ k * (2 * r + 1) as r varies.",
+      "quantifiers": "For every positive natural m, its valuation is a nonnegative natural exponent.",
+      "scope_and_credit": "The OEIS A007814 description in COMMENTS line 218 gives exactly the exponent of the highest power of two dividing n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At valuation zero only the increasing alternative is possible; positive levels permit both directions.",
+      "clause": "adjacency",
+      "conclusion": "The Lean disjunction permits an upward or downward step of exactly one valuation level.",
+      "definitions": "For natural exponents the absolute difference is one precisely when either exponent is the other plus one.",
+      "dependencies": "padicValNat and natural addition and equality express the condition without truncated subtraction.",
+      "hypotheses": "The seed and successor predicate keep both values positive, so the ordinary finite valuations apply.",
+      "nonvacuity": "The next higher level always has infinitely many positive values, leaving fresh candidates.",
+      "quantifiers": "For every candidate at each step, compare its valuation with that of the immediately preceding term.",
+      "scope_and_credit": "OEIS title line 131 explicitly specifies a valuation difference of exactly one, matching upstream Adjacent lines 28–29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded explicitly, and previously chosen values are excluded by list membership.",
+      "clause": "least-unused",
+      "conclusion": "The choice minimizes the candidate integer itself among all unused positive adjacent integers.",
+      "definitions": "The candidate predicate is 0 < m ∧ m ∉ l ∧ a382357Adjacent c m, and Nat.find chooses its least witness.",
+      "dependencies": "Nat.find supplies the least witness from the existential statement with classical decidability.",
+      "hypotheses": "The list l is the complete finite history and c is its most recent term in the recurrence.",
+      "nonvacuity": "The existence proof supplies a positive candidate at the higher valuation whose value exceeds the history sum.",
+      "quantifiers": "Minimization ranges over all natural m at every step, subject to positivity, history exclusion and adjacency.",
+      "scope_and_credit": "This is the stepwise characterization of the lexicographic minimum in OEIS line 131 and upstream next lines 64–77.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The history is nonempty from the seed onward, so headD always returns the actual most recent term.",
+      "clause": "full-history",
+      "conclusion": "Any different valid sequence first differs where its choice must exceed the least eligible unused integer. Thus the recursion realizes the lexicographic minimum.",
+      "definitions": "The reverse history stores the new least candidate followed by every previous value; the head is the current term.",
+      "dependencies": "List cons preserves membership of all earlier entries and Nat.find guarantees the least next value.",
+      "hypotheses": "The seed is the least positive value, and every extension uses the positive unused adjacent predicate.",
+      "nonvacuity": "Every finite prefix has a further eligible value at the next higher valuation, so the construction continues indefinitely.",
+      "quantifiers": "Every finite prefix, indexed by a natural number, is extended by the same greedy rule.",
+      "scope_and_credit": "The OEIS title defines lexicographic order and distinct positive terms. Upstream terms and a at lines 79–85 use the same recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument also applies when the current valuation is zero and when an auxiliary history is empty.",
+      "clause": "existence",
+      "conclusion": "The witness is positive, larger than the history sum, and has valuation exactly one above c.",
+      "definitions": "The witness is the level value at exponent padicValNat 2 c + 1 and parameter l.sum + 1.",
+      "dependencies": "The proof uses the level positivity and valuation lemmas, the list sum bound and elementary natural arithmetic.",
+      "hypotheses": "The history is finite and natural-valued, and every member is bounded above by the sum of the list.",
+      "nonvacuity": "The strictly increasing odd multiples at the next higher level provide infinitely many candidates; a concrete fresh one is proved to exist.",
+      "quantifiers": "For every finite list l and current natural c, the target proves existence of a positive unused adjacent m.",
+      "scope_and_credit": "The frozen assumptions explain well-definedness of the OEIS recursion. Upstream exists_next lines 64–73 establishes the same witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value 1 occurs at index zero in Lean. The seed and candidate predicate rule out zero as a sequence value.",
+      "clause": "permutation",
+      "conclusion": "The conjunction, with positivity of the constructed terms, is precisely bijective enumeration of the positive integers.",
+      "definitions": "The target concerns the fixed recursively defined a382357Term. Its injectivity gives uniqueness and its second conjunct gives existence of each occurrence.",
+      "dependencies": "The target uses Function.Injective and natural quantifiers; the fixed Trureturing result proves the same claim.",
+      "hypotheses": "The construction ensures every term is positive, with upstream a_pos at lines 122–125; occurrence is required for every m > 0.",
+      "nonvacuity": "Each natural index has a defined term, and coverage of infinitely many positive numbers is a substantive unconditional requirement.",
+      "quantifiers": "Function.Injective quantifies over every pair of natural indices; the second conjunct quantifies over all positive natural values.",
+      "scope_and_credit": "OEIS COMMENTS line 216 states the conjecture. Trureturing result at lines 484–485 proves its full positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "919139aa6002bed96d18567c45c6644b54f1f97c9b3911227c02f409f4da152d",
+  "repository": "lean4human/L4H-20261210-155726-70B9-OEISA382357ValuationStepPermutation",
+  "reviewer_operation": "site-review-wLQjAfYPgMzNI-TmXTX-S4aoG-GWmQa8p6hH55AoApI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and decoded English and Chinese fields match the OEIS entry title, OFFSET, example and COMMENTS. The seven anchored clauses account for the seed and indices, valuation definition, exact distance-one constraint, least unused positive candidate, complete history and lexicographic characterization, candidate existence and full permutation conclusion. Other empirical observations and analogous prime-factor-statistic conjectures have separate coordinates. The registered fixed upstream theorem proves the same complete proposition.",
+  "source_digest": "c6c44c79cdb63de5d2d94749c287c2400a54ae5a9a06193bfe657bbb83e5e674",
+  "target_id": "proposition"
+}

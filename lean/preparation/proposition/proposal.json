@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(1)=1$. For each $n\\ge 1$,",
+      "id": "initial-index",
+      "lean_fragment": "noncomputable def a382357History : ℕ → List ℕ\n  | 0 => [1]\n  | n + 1 => a382357Next (a382357History n) ((a382357History n).headD 1) :: a382357History n\n\n/-- OEIS A382357 with index 0 corresponding to OEIS index 1. -/\nnoncomputable def a382357Term (n : ℕ) : ℕ := (a382357History n).headD 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $m$, $\\nu_2(m)$ is the largest nonnegative integer $k$ such that $2^k\\mid m$.",
+      "id": "valuation",
+      "lean_fragment": "private def a382357ValueAtLevel (k r : ℕ) : ℕ := 2 ^ k * (2 * r + 1)\n\nprivate theorem a382357ValueAtLevel_pos (k r : ℕ) : 0 < a382357ValueAtLevel k r := by\n  unfold a382357ValueAtLevel\n  positivity\n\nprivate theorem a382357ValueAtLevel_val (k r : ℕ) :\n    padicValNat 2 (a382357ValueAtLevel k r) = k := by\n  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩\n  have ho : ¬2 ∣ 2 * r + 1 := by omega\n  rw [a382357ValueAtLevel, padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow,\n    padicValNat.eq_zero_of_not_dvd ho, Nat.add_zero]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\lvert \\nu_2(m)-\\nu_2(a(n))\\rvert=1$",
+      "id": "adjacency",
+      "lean_fragment": "def a382357Adjacent (x y : ℕ) : Prop :=\n  padicValNat 2 x + 1 = padicValNat 2 y ∨ padicValNat 2 y + 1 = padicValNat 2 x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $a(n+1)$ be the least positive integer $m$ outside $\\{a(1),\\ldots,a(n)\\}$ for which $\\lvert \\nu_2(m)-\\nu_2(a(n))\\rvert=1$.",
+      "id": "least-unused",
+      "lean_fragment": "private theorem a382357Exists_next (l : List ℕ) (c : ℕ) :\n    ∃ m, 0 < m ∧ m ∉ l ∧ a382357Adjacent c m := by\n  refine ⟨a382357ValueAtLevel (padicValNat 2 c + 1) (l.sum + 1),\n    a382357ValueAtLevel_pos _ _, ?_, ?_⟩\n  · intro hm\n    have hb := a382357Mem_le_sum _ _ hm\n    have hp : 0 < 2 ^ (padicValNat 2 c + 1) := by positivity\n    have hl := Nat.le_mul_of_pos_left (2 * (l.sum + 1) + 1) hp\n    dsimp [a382357ValueAtLevel] at hb\n    omega\n  · exact Or.inl (a382357ValueAtLevel_val _ _).symm\n\n/-- The least positive value outside the history whose valuation differs by one. -/\nnoncomputable def a382357Next (l : List ℕ) (c : ℕ) : ℕ := by\n  classical exact Nat.find (a382357Exists_next l c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This gives the lexicographically earliest sequence of distinct positive integers whose consecutive terms have 2-adic valuations differing by exactly one.",
+      "id": "full-history",
+      "lean_fragment": "noncomputable def a382357History : ℕ → List ℕ\n  | 0 => [1]\n  | n + 1 => a382357Next (a382357History n) ((a382357History n).headD 1) :: a382357History n\n\n/-- OEIS A382357 with index 0 corresponding to OEIS index 1. -/\nnoncomputable def a382357Term (n : ℕ) : ℕ := (a382357History n).headD 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At every step there are infinitely many positive integers of valuation $\\nu_2(a(n))+1$, so an unused candidate always exists.",
+      "id": "existence",
+      "lean_fragment": "private theorem a382357Exists_next (l : List ℕ) (c : ℕ) :\n    ∃ m, 0 < m ∧ m ∉ l ∧ a382357Adjacent c m := by\n  refine ⟨a382357ValueAtLevel (padicValNat 2 c + 1) (l.sum + 1),\n    a382357ValueAtLevel_pos _ _, ?_, ?_⟩\n  · intro hm\n    have hb := a382357Mem_le_sum _ _ hm\n    have hp : 0 < 2 ^ (padicValNat 2 c + 1) := by positivity\n    have hl := Nat.le_mul_of_pos_left (2 * (l.sum + 1) + 1) hp\n    dsimp [a382357ValueAtLevel] at hb\n    omega\n  · exact Or.inl (a382357ValueAtLevel_val _ _).symm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every positive integer occurs exactly once in this sequence.",
+      "id": "permutation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Function.Injective a382357Term ∧ ∀ m : ℕ, 0 < m → ∃ n : ℕ, a382357Term n = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-19028b22a3aa9f4f07e3661661b52218f2a01243",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the infinite greedy recurrence with least-unused choice and proves successor existence in its definition. The proposition asks for injectivity and occurrence of every positive integer.",
+      "credit": "Rémy Sigrist is credited in OEIS A382357, AUTHOR dated March 22, 2025. COMMENTS states the permutation conjecture. Trureturing result at revision 5c944556f920f3b2806b458e82866ad0544e7b5b supplies the complete affirmative answer.",
+      "motivation": "The greedy rule uses the valuation of the preceding integer and the set of earlier values. The conjecture asks whether this local choice exhausts every positive integer.",
+      "statement": "Let $a(1)=1$. For each $n\\ge 1$, let $a(n+1)$ be the least positive integer $m$ outside $\\{a(1),\\ldots,a(n)\\}$ for which $\\lvert \\nu_2(m)-\\nu_2(a(n))\\rvert=1$. This gives the lexicographically earliest sequence of distinct positive integers whose consecutive terms have 2-adic valuations differing by exactly one. Prove that every positive integer occurs exactly once in this sequence.",
+      "title": "The OEIS A382357 greedy sequence is a permutation of the positive integers"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化无限贪心递推及最小未用项的选择，并在定义中证明候选项存在。命题要求数列单射且每个正整数都出现。",
+      "credit": "OEIS A382357 的 AUTHOR 栏署名 Rémy Sigrist，日期为 2025 年 3 月 22 日，COMMENTS 栏载有排列猜想。Trureturing 固定提交 5c944556f920f3b2806b458e82866ad0544e7b5b 中的 result 声明给出了完整的肯定解答。",
+      "motivation": "这一贪心规则只依据上一项的 2 进赋值及此前全部已用数，猜想询问这种局部选择能否遍历每个正整数。",
+      "statement": "令 $a(1)=1$。对每个 $n\\ge 1$，取 $a(n+1)$ 为 $\\{a(1),\\ldots,a(n)\\}$ 之外满足 $\\lvert \\nu_2(m)-\\nu_2(a(n))\\rvert=1$ 的最小正整数 $m$。这给出了相邻项的 2 进赋值恰好相差 1 的互异正整数数列中字典序最小的一个。证明每个正整数在此数列中恰好出现一次。",
+      "title": "OEIS A382357 的 2 进赋值贪心数列是正整数的一个排列"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155726-70B9-OEISA382357ValuationStepPermutation",
+  "review_scope": {
+    "boundary_cases": "The seed is 1, of valuation zero. Only upward adjacency is possible at zero valuation; each history preserves every past term and excludes repeats.",
+    "correspondence": {
+      "conclusion": "The target asserts sequence injectivity and occurrence of every positive natural. Construction positivity gives exactly the requested permutation of positive integers.",
+      "correspondence": "Lean index n represents OEIS index n + 1. Every finite prefix admits an extension, making stepwise least choices lexicographically earliest. The index and coverage quantifiers are unbounded.",
+      "definitions": "For positive naturals, A007814 is padicValNat 2. The adjacency disjunction expresses exact valuation distance one. Reverse histories retain every chosen value, and Nat.find selects the least eligible positive unused number.",
+      "hypotheses": "The seed is one. Each successor is positive, unused and adjacent in valuation. The target constructs a fresh witness at the higher level, so the recurrence is total.",
+      "reviewer": "site-review-wLQjAfYPgMzNI-TmXTX-S4aoG-GWmQa8p6hH55AoApI",
+      "scope": "The precise conjecture is in COMMENTS line 216. The separate empirical observation about successive powers of two at line 202 and the A382374 and A382376 conjectures from archive lines 68–70 have distinct coordinates.",
+      "source_statement": "OEIS A382357 title line 131 defines the lexicographically earliest distinct-positive sequence with adjacent valuations differing by one. OFFSET line 184 and EXAMPLE line 276 fix the start. COMMENTS line 216 states its permutation conjecture."
+    },
+    "dependencies": "Mathlib supplies valuation arithmetic, natural least witness and list operations. The fixed Trureturing module provides the complete proof at the recorded revision. Server elaboration and proof CI remain pending.",
+    "domains": "Positive integers are naturals with strict positivity. All natural Lean indices are used, shifted by one relative to OEIS.",
+    "nonvacuity": "At each finite history l, the positive level value with exponent padicValNat 2 c + 1 and odd factor 2 * (l.sum + 1) + 1 exceeds every member of l. It is eligible and fresh.",
+    "preparer": "site-publication-19028b22a3aa9f4f07e3661661b52218f2a01243",
+    "reviewer": "site-review-wLQjAfYPgMzNI-TmXTX-S4aoG-GWmQa8p6hH55AoApI",
+    "source_sha256": "c6c44c79cdb63de5d2d94749c287c2400a54ae5a9a06193bfe657bbb83e5e674",
+    "target_digest": "1f6c7704f3a4d034a0fa76d3c901a913512dc5c1995bc9df8d6768141d16cbe6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rémy Sigrist"
+    ],
+    "locator": "A382357, COMMENTS, “Conjecture: this sequence is a permutation of the positive integers.” The entry title and OFFSET specify the sequence and its indexing.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits Rémy Sigrist and records the conjecture. Trureturing's cited Lean theorem proves it for the entire sequence, with the indices shifted by one.",
+    "revision": "19028b22a3aa9f4f07e3661661b52218f2a01243",
+    "sha256": "c6c44c79cdb63de5d2d94749c287c2400a54ae5a9a06193bfe657bbb83e5e674"
+  },
+  "source_digest": "c6c44c79cdb63de5d2d94749c287c2400a54ae5a9a06193bfe657bbb83e5e674",
+  "sources": {
+    "README.md": {
+      "sha256": "c6c44c79cdb63de5d2d94749c287c2400a54ae5a9a06193bfe657bbb83e5e674"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Padics.PadicVal.Basic\nimport Mathlib.Data.Nat.Factorization.Basic\nimport Mathlib.Data.List.Nodup\nimport Mathlib.Algebra.Order.BigOperators.Group.List\nimport Mathlib.Order.Filter.Cofinite\nimport Mathlib.Data.Nat.Find\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\n\n/-- Two positive values are eligible neighbors when their 2-adic valuations differ by one. -/\ndef a382357Adjacent (x y : ℕ) : Prop :=\n  padicValNat 2 x + 1 = padicValNat 2 y ∨ padicValNat 2 y + 1 = padicValNat 2 x\n\nprivate def a382357ValueAtLevel (k r : ℕ) : ℕ := 2 ^ k * (2 * r + 1)\n\nprivate theorem a382357ValueAtLevel_pos (k r : ℕ) : 0 < a382357ValueAtLevel k r := by\n  unfold a382357ValueAtLevel\n  positivity\n\nprivate theorem a382357ValueAtLevel_val (k r : ℕ) :\n    padicValNat 2 (a382357ValueAtLevel k r) = k := by\n  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩\n  have ho : ¬2 ∣ 2 * r + 1 := by omega\n  rw [a382357ValueAtLevel, padicValNat.mul (by positivity) (by omega), padicValNat.prime_pow,\n    padicValNat.eq_zero_of_not_dvd ho, Nat.add_zero]\n\nprivate theorem a382357Mem_le_sum (l : List ℕ) (m : ℕ) (hm : m ∈ l) : m ≤ l.sum := by\n  exact List.single_le_sum (fun _ _ => Nat.zero_le _) m hm\n\nprivate theorem a382357Exists_next (l : List ℕ) (c : ℕ) :\n    ∃ m, 0 < m ∧ m ∉ l ∧ a382357Adjacent c m := by\n  refine ⟨a382357ValueAtLevel (padicValNat 2 c + 1) (l.sum + 1),\n    a382357ValueAtLevel_pos _ _, ?_, ?_⟩\n  · intro hm\n    have hb := a382357Mem_le_sum _ _ hm\n    have hp : 0 < 2 ^ (padicValNat 2 c + 1) := by positivity\n    have hl := Nat.le_mul_of_pos_left (2 * (l.sum + 1) + 1) hp\n    dsimp [a382357ValueAtLevel] at hb\n    omega\n  · exact Or.inl (a382357ValueAtLevel_val _ _).symm\n\n/-- The least positive value outside the history whose valuation differs by one. -/\nnoncomputable def a382357Next (l : List ℕ) (c : ℕ) : ℕ := by\n  classical exact Nat.find (a382357Exists_next l c)\n\n/-- Reverse history through OEIS index n + 1, with the latest term first. -/\nnoncomputable def a382357History : ℕ → List ℕ\n  | 0 => [1]\n  | n + 1 => a382357Next (a382357History n) ((a382357History n).headD 1) :: a382357History n\n\n/-- OEIS A382357 with index 0 corresponding to OEIS index 1. -/\nnoncomputable def a382357Term (n : ℕ) : ℕ := (a382357History n).headD 1\n\n/-- A382357 enumerates every positive integer exactly once. -/\ndef wishpool_target_prop : Prop :=\n  Function.Injective a382357Term ∧ ∀ m : ℕ, 0 < m → ∃ n : ℕ, a382357Term n = m\n",
+    "state": "preparing",
+    "target_digest": "1f6c7704f3a4d034a0fa76d3c901a913512dc5c1995bc9df8d6768141d16cbe6"
+  },
+  "target_id": "proposition"
+}
