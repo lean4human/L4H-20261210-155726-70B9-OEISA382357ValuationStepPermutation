@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，仅依据上一项的赋值和此前已经出现的数作出的贪心选择，能否遍历所有正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed is 1, of valuation zero. Only upward adjacency is possible at zero valuation; each history preserves every past term and excludes repeats.",
+        "correspondence": {
+          "conclusion": "The target asserts sequence injectivity and occurrence of every positive natural. Construction positivity gives exactly the requested permutation of positive integers.",
+          "correspondence": "Lean index n represents OEIS index n + 1. Every finite prefix admits an extension, making stepwise least choices lexicographically earliest. The index and coverage quantifiers are unbounded.",
+          "definitions": "For positive naturals, A007814 is padicValNat 2. The adjacency disjunction expresses exact valuation distance one. Reverse histories retain every chosen value, and Nat.find selects the least eligible positive unused number.",
+          "hypotheses": "The seed is one. Each successor is positive, unused and adjacent in valuation. The target constructs a fresh witness at the higher level, so the recurrence is total.",
+          "reviewer": "site-review-wLQjAfYPgMzNI-TmXTX-S4aoG-GWmQa8p6hH55AoApI",
+          "scope": "The precise conjecture is in COMMENTS line 216. The separate empirical observation about successive powers of two at line 202 and the A382374 and A382376 conjectures from archive lines 68–70 have distinct coordinates.",
+          "source_statement": "OEIS A382357 title line 131 defines the lexicographically earliest distinct-positive sequence with adjacent valuations differing by one. OFFSET line 184 and EXAMPLE line 276 fix the start. COMMENTS line 216 states its permutation conjecture."
+        },
+        "dependencies": "Mathlib supplies valuation arithmetic, natural least witness and list operations. The fixed Trureturing module provides the complete proof at the recorded revision. Server elaboration and proof CI remain pending.",
+        "domains": "Positive integers are naturals with strict positivity. All natural Lean indices are used, shifted by one relative to OEIS.",
+        "evidence": {
+          "audit_sha256": "03e34277e9612bd1c533726793e9dd004221031b0cced1a4ad7ac6d9b2f1a59b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "919139aa6002bed96d18567c45c6644b54f1f97c9b3911227c02f409f4da152d"
+        },
+        "nonvacuity": "At each finite history l, the positive level value with exponent padicValNat 2 c + 1 and odd factor 2 * (l.sum + 1) + 1 exceeds every member of l. It is eligible and fresh.",
+        "preparer": "site-publication-19028b22a3aa9f4f07e3661661b52218f2a01243",
+        "reviewer": "site-review-wLQjAfYPgMzNI-TmXTX-S4aoG-GWmQa8p6hH55AoApI",
+        "source_sha256": "c6c44c79cdb63de5d2d94749c287c2400a54ae5a9a06193bfe657bbb83e5e674",
+        "target_digest": "1f6c7704f3a4d034a0fa76d3c901a913512dc5c1995bc9df8d6768141d16cbe6"
+      },
       "source": {
         "authors": [
           "Rémy Sigrist"
@@ -34,7 +58,7 @@
         "revision": "19028b22a3aa9f4f07e3661661b52218f2a01243",
         "sha256": "c6c44c79cdb63de5d2d94749c287c2400a54ae5a9a06193bfe657bbb83e5e674"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1f6c7704f3a4d034a0fa76d3c901a913512dc5c1995bc9df8d6768141d16cbe6"
     }
   }
